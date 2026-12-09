@@ -1,9 +1,9 @@
 {
   "name": "@absolutejs/agent",
-  "version": "0.37.0",
+  "version": "0.37.1",
   "description": "The production-grade, provider-neutral agent stack for AbsoluteJS: auth, actions, runtime, sandboxing, trust, memory, inbox, discovery, MCP, A2A, policy, wallet limits, controls, and conformance.",
   "type": "module",
-  "license": "MIT",
+  "license": "BUSL-1.1",
   "author": "Alex Kahn",
   "repository": {
     "type": "git",
