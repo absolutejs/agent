@@ -19,9 +19,9 @@ describe("Agent dependency ownership", () => {
       "^0.5.7",
     );
     expect(packageContract.dependencies["@absolutejs/manifest"]).toBe("^0.9.0");
-    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.30.0");
-    expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.3.0");
-    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.9.3");
+    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.33.1");
+    expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.4.2");
+    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.10.1");
 
     const versions = new Set(
       [...lock.matchAll(/@absolutejs\/agency@(\d+\.\d+\.\d+)/g)].map(

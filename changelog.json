@@ -6,6 +6,16 @@
 			"changes": [
 				{
 					"kind": "changed",
+					"summary": "Depends on @absolutejs/agent-exchange 0.5.2, @absolutejs/mcp 0.33.1, @absolutejs/policy 0.4.2, @absolutejs/wallet 0.10.1, @absolutejs/webmcp 0.2.1, so an app installs one copy of each instead of a nested older one"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.37.2"
+		},
+		{
+			"changes": [
+				{
+					"kind": "changed",
 					"summary": "Relicensed under the Business Source License 1.1; earlier versions keep their MIT license"
 				}
 			],
