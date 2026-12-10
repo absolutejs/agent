@@ -6,6 +6,58 @@
 			"changes": [
 				{
 					"kind": "fixed",
+					"summary": "Depends on @absolutejs/agency 0.8.0, a2a 0.4.0, agent-control 0.7.0, agent-exchange 0.6.0, agent-inbox 0.4.0, agent-memory 0.2.0, agent-runtime 0.3.0, mcp 0.34.0, policy 0.5.0, wallet 0.11.0 and webmcp 0.3.0, so an app installs one copy of each"
+				},
+				{
+					"kind": "fixed",
+					"summary": "Rebuilt on drizzle-orm 1.0.0-rc.6 so the purchase-intent table carries rc.6's table config (isAlias) and is assignable to PgTable in rc.6 consumers; audited against the rc.5 and rc.6 breaking changes and no source changes were needed",
+					"symbols": [
+						"agentPurchaseIntentDrizzleSchema"
+					]
+				},
+				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade @absolutejs/auth to 0.111.0 alongside this release.",
+						"manual": true
+					},
+					"summary": "Requires @absolutejs/auth 0.111.0 as its peer (range moves from >=0.57.6 <1 to >=0.111.0 <0.112.0), the auth release built on drizzle-orm 1.0.0-rc.6 that @absolutejs/webmcp 0.3.0 also requires, so an app installs one copy",
+					"symbols": [
+						"createAuthAgencyDelegationAuthority"
+					]
+				},
+				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade @absolutejs/execution to 0.15.0 (and @absolutejs/agent-runtime to 0.3.0, its peer) alongside this release.",
+						"manual": true
+					},
+					"summary": "Requires @absolutejs/execution 0.15 as its peer (range moves from >=0.14.10 <0.15.0 to >=0.15.0 <0.16.0), the execution release built on drizzle-orm 1.0.0-rc.6",
+					"symbols": [
+						"createAgentPurchaseOrchestrator",
+						"createPostgresAgentPurchaseIntentStore"
+					]
+				},
+				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade drizzle-orm (and drizzle-kit) to 1.0.0-rc.6 alongside this release.",
+						"manual": true
+					},
+					"summary": "Requires drizzle-orm 1.0.0-rc.6 or newer (peer range >=1.0.0-rc.6 <2): the purchase-intent table and store, and every Drizzle table and store re-exported from a2a, auth agents, agent-control, agent-inbox, agent-memory, agent-runtime, execution and wallet, are now typed against rc.6, whose table config differs from rc.4",
+					"symbols": [
+						"agentPurchaseIntentDrizzleSchema",
+						"createDrizzleAgentPurchaseIntentStore"
+					]
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.38.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "fixed",
 					"summary": "Builds its manifest and AuthAgencyAuthorizationDetailSchema with typebox 1.x, which @absolutejs/manifest 0.10 requires; with @sinclair/typebox, tools were refused when called",
 					"symbols": [
 						"manifest",
