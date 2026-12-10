@@ -3,8 +3,8 @@ import type {
   AgentDelegation,
   AgentDelegationStore,
 } from "@absolutejs/auth/agents";
-import { Type, type Static } from "@sinclair/typebox";
-import { Value } from "@sinclair/typebox/value";
+import { Type, type Static } from "typebox";
+import { Value } from "typebox/value";
 
 export const AUTH_AGENCY_AUTHORIZATION_DETAIL_TYPE =
   "urn:absolutejs:authorization-detail:agency-delegation";

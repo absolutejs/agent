@@ -5,6 +5,27 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Builds its manifest and AuthAgencyAuthorizationDetailSchema with typebox 1.x, which @absolutejs/manifest 0.10 requires; with @sinclair/typebox, tools were refused when called",
+					"symbols": [
+						"manifest",
+						"AuthAgencyAuthorizationDetailSchema"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Depends on the typebox 1.x releases of its @absolutejs siblings (a2a 0.3.8, agency 0.7.6, agent-conformance 0.15.3, agent-control 0.5.10, agent-discovery 0.2.6, agent-exchange 0.5.4, agent-inbox 0.3.7, agent-memory 0.1.9, agent-runtime 0.2.9, agent-sandbox 0.2.4, agent-trust 0.2.4, arazzo 0.1.5, mcp 0.33.3, wallet 0.10.2, webmcp 0.2.3) so an app installs one copy of each",
+					"symbols": [
+						"manifest"
+					]
+				}
+			],
+			"date": "2026-12-10",
+			"version": "0.37.3"
+		},
+		{
+			"changes": [
+				{
 					"kind": "changed",
 					"summary": "Depends on @absolutejs/agent-exchange 0.5.2, @absolutejs/mcp 0.33.1, @absolutejs/policy 0.4.2, @absolutejs/wallet 0.10.1, @absolutejs/webmcp 0.2.1, so an app installs one copy of each instead of a nested older one"
 				}

@@ -13,22 +13,22 @@ const lock = await Bun.file(new URL("../bun.lock", import.meta.url)).text();
 
 describe("Agent dependency ownership", () => {
   test("owns one Agency version for every peer-based extension", () => {
-    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.7.4");
-    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.3.6");
+    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.7.6");
+    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.3.8");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
-      "^0.5.7",
+      "^0.5.10",
     );
-    expect(packageContract.dependencies["@absolutejs/manifest"]).toBe("^0.9.0");
-    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.33.1");
+    expect(packageContract.dependencies["@absolutejs/manifest"]).toBe("^0.10.0");
+    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.33.3");
     expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.4.2");
-    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.10.1");
+    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.10.2");
 
     const versions = new Set(
       [...lock.matchAll(/@absolutejs\/agency@(\d+\.\d+\.\d+)/g)].map(
         (match) => match[1],
       ),
     );
-    expect([...versions]).toEqual(["0.7.4"]);
+    expect([...versions]).toEqual(["0.7.6"]);
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/agency":/);
   });
 
@@ -37,10 +37,10 @@ describe("Agent dependency ownership", () => {
       packageContract.dependencies["@absolutejs/execution"],
     ).toBeUndefined();
     expect(packageContract.devDependencies["@absolutejs/execution"]).toBe(
-      "0.14.10",
+      "0.14.15",
     );
     expect(packageContract.peerDependencies["@absolutejs/execution"]).toBe(
-      ">=0.14.10 <0.15",
+      ">=0.14.10 <0.15.0",
     );
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/execution":/);
 
