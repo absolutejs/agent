@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Admits @absolutejs/auth 0.113.0, so an app on auth 0.113.0 installs agent without a peer conflict"
+				}
+			],
+			"date": "2026-12-11",
+			"version": "0.38.2"
+		},
+		{
+			"changes": [
+				{
 					"detail": "The @absolutejs/auth peer now admits 0.112.0 (>=0.111.0 <0.113.0), which adds @absolutejs/auth/impersonation; nothing in agent changes.",
 					"kind": "changed",
 					"summary": "Admits @absolutejs/auth 0.112.0"
