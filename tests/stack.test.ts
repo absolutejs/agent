@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import {
   assertProductionReady,
   defineAgentStack,
+  inspectAgentReadiness,
   PRODUCTION_AGENT_CAPABILITIES,
 } from "../src/index";
 
@@ -37,4 +38,34 @@ describe("agent stack", () => {
       ]),
     ).toThrow("Duplicate agent stack component");
   });
+});
+
+test("separates missing, declared and explicitly verified capabilities without exposing components", async () => {
+  let calls = 0;
+  const report = await inspectAgentReadiness(
+    defineAgentStack([
+      { name: "private1", instance: "secret", capability: "identity" },
+      {
+        name: "private2",
+        instance: {},
+        capability: "sandbox",
+        productionReady: () => false,
+      },
+      { name: "private3", instance: {}, capability: "trust" },
+      {
+        name: "private4",
+        instance: {},
+        capability: "trust",
+        productionReady: async () => {
+          calls++;
+          return true;
+        },
+      },
+    ]),
+  );
+  expect(calls).toBe(1);
+  expect(report.unchecked).toEqual(["identity"]);
+  expect(report.missing).toContain("sandbox");
+  expect(report.missing).not.toContain("trust");
+  expect(JSON.stringify(report)).not.toMatch(/private|secret/);
 });

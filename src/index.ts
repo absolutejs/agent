@@ -59,12 +59,15 @@ export type AgentStackReadiness = {
 
 const readinessOf = async (
   components: readonly AgentStackComponent[],
+  verified?: Set<ProductionAgentCapability>,
 ): Promise<AgentStackReadiness> => {
   const capabilities = Object.fromEntries(
     PRODUCTION_AGENT_CAPABILITIES.map((capability) => [capability, false]),
   ) as Record<ProductionAgentCapability, boolean>;
   for (const component of components) {
-    if ((await component.productionReady?.()) === false) continue;
+    const result = await component.productionReady?.();
+    if (result === false) continue;
+    if (result === true) verified?.add(component.capability);
     capabilities[component.capability] = true;
   }
   const missing = PRODUCTION_AGENT_CAPABILITIES.filter(
@@ -115,4 +118,25 @@ export const assertProductionReady = async (
   }
 
   return readiness;
+};
+
+/** Runs component readiness hooks once. Never serialize instances, names or errors. */
+export const inspectAgentReadiness = async (
+  stack: Pick<AgentStack<readonly AgentStackComponent[]>, "components">,
+) => {
+  const verified = new Set<ProductionAgentCapability>();
+  const { missing, capabilities } = await readinessOf(
+    stack.components,
+    verified,
+  );
+  return {
+    contract: 1,
+    kind: "agent-readiness",
+    package: "@absolutejs/agent",
+    observedAt: Date.now(),
+    missing,
+    unchecked: PRODUCTION_AGENT_CAPABILITIES.filter(
+      (capability) => capabilities[capability] && !verified.has(capability),
+    ),
+  } as const;
 };

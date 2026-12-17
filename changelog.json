@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Report missing and unchecked stack capabilities to Doctor using the existing readiness evaluator.",
+					"symbols": [
+						"inspectAgentReadiness"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.39.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Admits @absolutejs/auth 0.113.0, so an app on auth 0.113.0 installs agent without a peer conflict"
 				}

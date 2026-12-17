@@ -62,3 +62,7 @@ by Absolute Auth directly into Agency. Put an
 canonical actions, effects, resource types, and optional resource IDs. Agency
 then re-reads that same grant before an action request, lease, and execution;
 there is no second grant ID or shadow state to synchronize.
+
+## Doctor readiness
+
+Run `absolute doctor --agent --production` for offline checks. In trusted application code, call `inspectAgentReadiness(stack)` from `@absolutejs/agent` and write its JSON to a private file. Run `absolute doctor --agent --evidence agent.json` within one minute. The helper uses the same evaluator as `stack.readiness()`. It calls each configured readiness hook once and propagates errors to the caller. Hooks may access live services. Only a literal true from a hook explicitly verifies a capability. Components without a hook still satisfy the existing stack readiness contract and appear as unchecked in Doctor unless another hook verifies the capability.

@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/agent",
-  "version": "0.38.2",
+  "version": "0.39.0",
   "description": "The production-grade, provider-neutral agent stack for AbsoluteJS: auth, actions, runtime, sandboxing, trust, memory, inbox, discovery, MCP, A2A, policy, wallet limits, controls, and conformance.",
   "type": "module",
   "license": "BUSL-1.1",
@@ -188,7 +188,11 @@
     "auth.md"
   ],
   "absolutejs": {
-    "manifestContract": 2
+    "manifestContract": 2,
+    "doctorWiring": {
+      "contract": 1,
+      "evidence": "agent-readiness"
+    }
   },
   "peerDependencies": {
     "@absolutejs/auth": ">=0.111.0 <0.114.0",
