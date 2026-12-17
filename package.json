@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/agent",
-  "version": "0.39.0",
+  "version": "0.40.0",
   "description": "The production-grade, provider-neutral agent stack for AbsoluteJS: auth, actions, runtime, sandboxing, trust, memory, inbox, discovery, MCP, A2A, policy, wallet limits, controls, and conformance.",
   "type": "module",
   "license": "BUSL-1.1",
@@ -152,7 +152,7 @@
   "dependencies": {
     "@absolutejs/a2a": "^0.4.0",
     "@absolutejs/agency": "^0.8.0",
-    "@absolutejs/agent-conformance": "^0.15.3",
+    "@absolutejs/agent-conformance": "^0.16.0",
     "@absolutejs/agent-control": "^0.7.0",
     "@absolutejs/agent-discovery": "^0.2.6",
     "@absolutejs/agent-exchange": "^0.6.0",
@@ -172,7 +172,7 @@
   "devDependencies": {
     "@absolutejs/auth": "0.113.0",
     "@absolutejs/changelog": "^0.10.0",
-    "@absolutejs/execution": "0.15.0",
+    "@absolutejs/execution": "0.16.0",
     "@types/bun": "^1.3.14",
     "drizzle-orm": "1.0.0-rc.6",
     "prettier": "^3.8.3",
@@ -196,7 +196,7 @@
   },
   "peerDependencies": {
     "@absolutejs/auth": ">=0.111.0 <0.114.0",
-    "@absolutejs/execution": ">=0.15.0 <0.16.0",
+    "@absolutejs/execution": ">=0.16.0 <0.17.0",
     "drizzle-orm": ">=1.0.0-rc.6 <2"
   }
 }

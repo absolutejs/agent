@@ -5,6 +5,24 @@
 		{
 			"changes": [
 				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Upgrade Execution to 0.16.x and recertify adapters with complete suite reports before resuming workers.",
+						"manual": true
+					},
+					"summary": "Adopt complete certificate validation in Agent Conformance and the Execution 0.16 peer.",
+					"symbols": [
+						"createEffectAdapterRegistry",
+						"createAgentCertification"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.40.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Report missing and unchecked stack capabilities to Doctor using the existing readiness evaluator.",
 					"symbols": [

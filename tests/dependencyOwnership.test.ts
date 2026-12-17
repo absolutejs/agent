@@ -13,6 +13,9 @@ const lock = await Bun.file(new URL("../bun.lock", import.meta.url)).text();
 
 describe("Agent dependency ownership", () => {
   test("owns one Agency version for every peer-based extension", () => {
+    expect(packageContract.dependencies["@absolutejs/agent-conformance"]).toBe(
+      "^0.16.0",
+    );
     expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.8.0");
     expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.4.0");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
@@ -39,10 +42,10 @@ describe("Agent dependency ownership", () => {
       packageContract.dependencies["@absolutejs/execution"],
     ).toBeUndefined();
     expect(packageContract.devDependencies["@absolutejs/execution"]).toBe(
-      "0.15.0",
+      "0.16.0",
     );
     expect(packageContract.peerDependencies["@absolutejs/execution"]).toBe(
-      ">=0.15.0 <0.16.0",
+      ">=0.16.0 <0.17.0",
     );
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/execution":/);
 
@@ -99,4 +102,13 @@ test("facades expose durable background work from published packages", async () 
   expect(typeof mcp.createBackgroundWorkTools).toBe("function");
   expect(typeof mcp.createBackgroundWorkResult).toBe("function");
   expect(typeof execution.runCheckpointedSteps).toBe("function");
+});
+
+test("the Agent facade exposes the complete adapter profile", async () => {
+  const conformance = await import("../src/conformance");
+  const execution = await import("../src/execution");
+  expect(typeof execution.createEffectAdapterRegistry).toBe("function");
+  expect(conformance.executionAdapterSuites).toHaveLength(5);
+  expect(conformance.passesExecutionAdapterConformance([])).toBe(false);
+  expect(() => conformance.inspectAgentConformance([])).toThrow();
 });
