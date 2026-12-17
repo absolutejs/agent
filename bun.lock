@@ -20,7 +20,7 @@
         "@absolutejs/manifest": "^0.10.0",
         "@absolutejs/mcp": "^0.34.0",
         "@absolutejs/policy": "^0.5.0",
-        "@absolutejs/wallet": "^0.11.0",
+        "@absolutejs/wallet": "^0.12.0",
         "@absolutejs/webmcp": "^0.3.0",
         "typebox": "^1.4.8",
       },
@@ -83,7 +83,7 @@
 
     "@absolutejs/policy": ["@absolutejs/policy@0.5.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.3.16" }, "peerDependencies": { "drizzle-orm": ">=1.0.0-rc.6 <2" }, "optionalPeers": ["drizzle-orm"] }, "sha512-GmJYH0HBzHwT7cGa3WKmt1j4SNU7bgDCB4jn3WKXXzxddnLOz16bxfaU5ReDCe7lrCCkkG5ArXiglv7JAo5EmA=="],
 
-    "@absolutejs/wallet": ["@absolutejs/wallet@0.11.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/agency": ">=0.8.0 <0.9.0", "drizzle-orm": ">=1.0.0-rc.6 <2" } }, "sha512-NcnD6x17DIm7xPEnAvW8Ti9catcOj6K8CNP/TJ+e2VlylkRqJf1mssZ4UfIZU+bV2or+Fs12exqQ0yeAemiO+A=="],
+    "@absolutejs/wallet": ["@absolutejs/wallet@0.12.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/agency": ">=0.8.0 <0.9.0", "drizzle-orm": ">=1.0.0-rc.6 <2" } }, "sha512-ulGtyvp26PeLNio/YZk6GCWp2FyEeN/j8i3712khDm/V8arlEAzkgz8Ia3uMAVDvZVViqCAXBO2ev/I0sqNQhA=="],
 
     "@absolutejs/webmcp": ["@absolutejs/webmcp@0.3.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/agency": ">=0.8.0 <0.9.0", "@absolutejs/auth": ">=0.111.0 <0.112.0", "@absolutejs/rate-limit": ">=0.8.0 <0.9.0" }, "optionalPeers": ["@absolutejs/agency", "@absolutejs/auth", "@absolutejs/rate-limit"] }, "sha512-/5SIMP0EPmEWrEhkuZ/zEKnKowNTljGCXhtcRhSagHdT8zZXQ7izeuWlNH4UYeiXFLHK9p3nhA97Rnm/SJQ5sw=="],
 

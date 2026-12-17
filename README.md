@@ -70,3 +70,9 @@ Run `absolute doctor --agent --production` for offline checks. In trusted applic
 ## Migrating to 0.40
 
 Upgrade the Execution peer to 0.16.x before enabling new workers. Use Agent Conformance 0.16.x to rerun all five adapter suites and reissue signed evidence. Review registry inventory in staging first. Existing active adapters with partial reports lose authorization until recertified. Drain workers running older versions before resuming traffic.
+
+## Migrating wallet funding to Agent 0.41
+
+Agent now re-exports Wallet 0.12. Upgrade direct Wallet dependencies together and inspect custom stores with inspectWalletFundingPolicy before enabling funding. Existing built-in stores supply atomic funding. For a custom store implement withFundingTransaction using one database transaction, locking both accounts and the idempotency key. Roll back if the callback throws. Use postgresFundingTransaction with a transaction-bound store where appropriate. Only declare atomicFundingPolicy when the store itself enforces policy, replay checks and journal writes atomically.
+
+Exercise direct funding and signed provider delivery in staging. Verify that replay returns the original transaction, conflicting input fails and failed writes leave both account balances unchanged. Keep funding paused on unsupported stores. The capability report alone cannot prove database isolation.

@@ -7,6 +7,24 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Upgrade direct Wallet dependencies to 0.12.x. Implement withFundingTransaction for custom stores and verify replay before enabling funding.",
+						"manual": true
+					},
+					"summary": "Require atomic funding through Wallet 0.12 in the Agent wallet facade.",
+					"symbols": [
+						"createWallet",
+						"createAgentWallet"
+					]
+				}
+			],
+			"date": "2026-12-17",
+			"version": "0.41.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Upgrade Execution to 0.16.x and recertify adapters with complete suite reports before resuming workers.",
 						"manual": true
 					},
