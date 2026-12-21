@@ -44,6 +44,7 @@ await assertProductionReady(stack); // fails until every production concern is w
 - `@absolutejs/agent/wallet` — reservations, idempotent settlement, spending policy
 - `@absolutejs/agent/control` — operator inventory, revoke, restore, kill switches
 - `@absolutejs/agent/conformance` — adversarial protocol and action suites
+- `@absolutejs/agent/health` — health checks for Agent and the packages it composes
 
 The package deliberately does not introduce an Absolute-only wire protocol.
 Applications expose standard MCP, A2A, OAuth, RFC 9728/RFC 8414, auth.md, and
@@ -66,6 +67,39 @@ there is no second grant ID or shadow state to synchronize.
 ## Doctor readiness
 
 Run `absolute doctor --agent --production` for offline checks. In trusted application code, call `inspectAgentReadiness(stack)` from `@absolutejs/agent` and write its JSON to a private file. Run `absolute doctor --agent --evidence agent.json` within one minute. The helper uses the same evaluator as `stack.readiness()`. It calls each configured readiness hook once and propagates errors to the caller. Hooks may access live services. Only a literal true from a hook explicitly verifies a capability. Components without a hook still satisfy the existing stack readiness contract and appear as unchecked in Doctor unless another hook verifies the capability.
+
+## Health checks
+
+`@absolutejs/agent/health` gives one list of checks for `@absolutejs/health`
+(an optional peer): Agent's own plus those of MCP, Wallet, A2A, WebMCP and
+Agent Exchange.
+
+```ts
+import { createHealthChecker } from "@absolutejs/health";
+import { createAgentHealthChecks } from "@absolutejs/agent/health";
+
+const checker = createHealthChecker({
+  checks: createAgentHealthChecks({
+    purchases: purchaseStore, // finds purchases stranded after approval
+    webmcp: false, // leave out packages the app doesn't use
+  }),
+});
+```
+
+| Check                          | Fails when                                                                                                          |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `agent_purchase_store`         | The purchase store keeps failing. Missing tables fail at once.                                                      |
+| `agent_purchase_wallet`        | Requesting or cancelling spend keeps failing. A wallet refusal (`wallet: ...`) doesn't count.                       |
+| `agent_purchase_installations` | Installing or enabling a purchase's effect adapter keeps failing.                                                   |
+| `agent_purchase_effects`       | Queueing approved purchases keeps failing.                                                                          |
+| `agent_purchases_stranded`     | Warns when purchases whose spend was approved have sat unqueued past `strandedAfterMs` (15 min). Needs `purchases`. |
+
+`createAgentPurchaseOrchestrator` records its calls; nothing to wire. A
+stranded purchase finishes when the same purchase is submitted again, or is
+released by cancelling its spend. Each composed package takes its own options
+(`mcp`, `wallet`, `a2a`, `webmcp`, `exchange`) or `false`. Options for Agent's
+own checks: `windowMs`, `failAfter`, `graceMs`, `exclude`, `describe`,
+`group`; `group` and `now` pass through to the composed packages.
 
 ## Migrating to 0.40
 

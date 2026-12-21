@@ -16,24 +16,24 @@ describe("Agent dependency ownership", () => {
     expect(packageContract.dependencies["@absolutejs/agent-conformance"]).toBe(
       "^0.16.0",
     );
-    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.8.0");
-    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.4.0");
+    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.8.1");
+    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.4.2");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
       "^0.7.0",
     );
     expect(packageContract.dependencies["@absolutejs/manifest"]).toBe(
       "^0.10.0",
     );
-    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.34.0");
+    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.36.1");
     expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.5.0");
-    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.12.0");
+    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.13.1");
 
     const versions = new Set(
       [...lock.matchAll(/@absolutejs\/agency@(\d+\.\d+\.\d+)/g)].map(
         (match) => match[1],
       ),
     );
-    expect([...versions]).toEqual(["0.8.0"]);
+    expect([...versions]).toEqual(["0.8.1"]);
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/agency":/);
   });
 

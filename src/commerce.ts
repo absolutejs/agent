@@ -22,6 +22,7 @@ import {
   uniqueIndex,
   type PgAsyncDatabase,
 } from "drizzle-orm/pg-core";
+import { watchAgentCalls } from "./healthLog";
 
 export type AgentPurchaseIntentStatus =
   | "drafted"
@@ -409,6 +410,26 @@ export const createAgentPurchaseOrchestrator = (options: {
   wallet: PurchaseWallet;
 }) => {
   const now = options.now ?? Date.now;
+  /* Recorded for `@absolutejs/agent/health`. A wallet refusal or a request
+   * it can't accept is Wallet's own "wallet: ..." error, not an outage. */
+  const store = watchAgentCalls("purchases", options.store, {
+    prefix: "store.",
+  });
+  const wallet = watchAgentCalls("wallet", options.wallet, {
+    prefix: "wallet.",
+    skip: (error) =>
+      error instanceof Error && error.message.startsWith("wallet: "),
+  });
+  const installations = watchAgentCalls(
+    "installations",
+    options.installations,
+    {
+      prefix: "installations.",
+    },
+  );
+  const effects = watchAgentCalls("effects", options.effects, {
+    prefix: "effects.",
+  });
 
   const saveStatus = async (
     intent: AgentPurchaseIntent,
@@ -427,7 +448,7 @@ export const createAgentPurchaseOrchestrator = (options: {
       status,
       updatedAt: now(),
     };
-    await options.store.save(next);
+    await store.save(next);
     return next;
   };
 
@@ -454,8 +475,8 @@ export const createAgentPurchaseOrchestrator = (options: {
       spendMinor: input.amountMinor,
     };
     const inputDigest = await effectAdapterExecutionInputDigest(envelope);
-    const existing = await options.store.get(input.tenantId, input.purchaseId);
-    const idempotent = await options.store.getByIdempotencyKey(
+    const existing = await store.get(input.tenantId, input.purchaseId);
+    const idempotent = await store.getByIdempotencyKey(
       input.tenantId,
       input.idempotencyKey,
     );
@@ -481,7 +502,7 @@ export const createAgentPurchaseOrchestrator = (options: {
       status: "drafted" as const,
       updatedAt: now(),
     }) as AgentPurchaseIntent<Payload>;
-    await options.store.save(intent);
+    await store.save(intent);
 
     const spendRequest: AgentSpendRequest = {
       action: input.effect,
@@ -498,7 +519,7 @@ export const createAgentPurchaseOrchestrator = (options: {
         ? {}
         : { refundable: input.refundable }),
     };
-    const requested = await options.wallet.requestSpend(spendRequest, {
+    const requested = await wallet.requestSpend(spendRequest, {
       mandateId,
     });
     if (requested.mandate.status === "pending_approval")
@@ -517,7 +538,7 @@ export const createAgentPurchaseOrchestrator = (options: {
       requested.mandate,
     )) as AgentPurchaseIntent<Payload>;
 
-    await options.installations.put({
+    await installations.put({
       adapterId: input.adapterId,
       installationId: input.installationId,
       policy: {
@@ -532,7 +553,7 @@ export const createAgentPurchaseOrchestrator = (options: {
       },
       tenantId: input.tenantId,
     });
-    await options.installations.enable(input.tenantId, input.installationId);
+    await installations.enable(input.tenantId, input.installationId);
     intent = (await saveStatus(
       intent,
       "installation_ready",
@@ -553,8 +574,8 @@ export const createAgentPurchaseOrchestrator = (options: {
       tenantId: input.tenantId,
       updatedAt: timestamp,
     };
-    if (!(await options.effects.enqueue(effect))) {
-      const duplicate = await options.effects.getByIdempotencyKey(
+    if (!(await effects.enqueue(effect))) {
+      const duplicate = await effects.getByIdempotencyKey(
         input.tenantId,
         effect.idempotencyKey,
       );
@@ -563,11 +584,8 @@ export const createAgentPurchaseOrchestrator = (options: {
         duplicate.effectId !== effect.effectId ||
         duplicate.inputDigest !== effect.inputDigest
       ) {
-        await options.installations.disable(
-          input.tenantId,
-          input.installationId,
-        );
-        await options.wallet.cancelSpend(mandateId);
+        await installations.disable(input.tenantId, input.installationId);
+        await wallet.cancelSpend(mandateId);
         throw new AgentPurchaseIntentError(
           "Purchase effect idempotency key belongs to another request",
         );
@@ -580,7 +598,7 @@ export const createAgentPurchaseOrchestrator = (options: {
   };
 
   return {
-    list: options.store.list,
+    list: store.list,
     submit,
   };
 };
