@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Update the Execution peer, migrate store revision checks and recertify live adapters.",
+						"manual": true
+					},
+					"summary": "Require Execution 0.18 and descriptor-bound Conformance 0.17.",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.51.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Migrate the registry offline and supply current host approval, exact delegation pins and scoped proof evidence.",
 						"manual": true
 					},

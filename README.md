@@ -172,3 +172,9 @@ Stop old workers and intake. The migration runner verifies the original journal 
 The discovery and trust subpaths now require 0.3. Stop registry writers and run the [reviewed offline cutover](https://github.com/absolutejs/agent-modules/tree/main/discovery). Publish approved descriptors with fresh signatures. Check the exact descriptor, endpoint, capability and caller with resolveDelegation before dispatch. The public registry moved to [v2 snapshots](https://absolutejs.github.io/agents/v2/agents/index.json).
 
 Use [scoped Trust evidence](https://github.com/absolutejs/agent-modules/tree/main/trust) for every policy check. Reissue reviewed proofs bound to the content digest, labels, sink and authenticated scope. Consume the returned snapshot. Keep external and model-derived text in data segments.
+
+## Upgrade to 0.51
+
+Use Execution 0.18.x with Agent Conformance 0.17.x. This replaces earlier adapter upgrade instructions. Stop older writers first. Retain historical effects for lookup and review. Custom registry and installation stores must compare updatedAt on each save, accept null only on insert and reject stale writes. Rerun every required suite against the exact installed descriptor and independently verify the original test times, issuer, reference, expiry and revocation on each authorization.
+
+For optional reputation gating install @absolutejs/agent-reputation 0.5 directly. Review 0.4 evidence offline and import only independently verified events. Pass createReputationGate as reputation to createEffectAdapterExecutionHandler from @absolutejs/agent/execution. This gates new effects and compensation. Keep read-only reconciliation available during review.
