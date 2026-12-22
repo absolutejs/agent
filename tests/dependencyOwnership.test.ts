@@ -191,3 +191,34 @@ test("Inbox uses durable scoped delivery", async () => {
     }).reconcile,
   ).toBeFunction();
 });
+
+test("Discovery and Trust expose live authorization and scoped evidence", async () => {
+  expect(packageContract.dependencies["@absolutejs/agent-discovery"]).toBe(
+    "^0.3.0",
+  );
+  expect(packageContract.dependencies["@absolutejs/agent-trust"]).toBe(
+    "^0.3.0",
+  );
+  const discovery = await import("../src/discovery");
+  const trust = await import("../src/trust");
+  const registry = discovery.createAgentRegistry({
+    store: discovery.createMemoryAgentRegistry(),
+    authorize: () => false,
+    verifier: { verify: async () => false },
+    maxSignatureAgeMs: 5000,
+  });
+  expect(discovery.migrateAgentDiscovery).toBeFunction();
+  await expect(
+    registry.resolveDelegation({
+      id: "unknown",
+      scope: { tenantId: "t", userId: "u", agentId: "a", runId: "r" },
+      capability: "read",
+      type: "http",
+      endpoint: "https://example.org",
+      digest: "digest",
+      version: "1",
+    }),
+  ).rejects.toThrow();
+  expect(trust.agentProofBinding).toBeFunction();
+  expect(trust.AGENT_ACTION_POLICY.requireVerifiedProof).toBe(true);
+});

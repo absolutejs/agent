@@ -166,3 +166,9 @@ and complete the offline import before enabling readers or writers.
 ## Upgrading Inbox in Agent 0.49
 
 Stop old workers and intake. The migration runner verifies the original journal and creates the separate Inbox 0.5 schema. It leaves earlier data untouched. Review ownership and outstanding deliveries, then run `agentInboxQuarantineSql()` from `@absolutejs/agent/inbox` offline before enabling traffic. Re-register approved triggers with verified streams and future schedule times. Configure live authorization, a protected codec, regular expiry sweeps and reviewed recovery. Use Runtime lookup for uncertain starts. Follow the [Inbox migration guide](https://github.com/absolutejs/agent-modules/tree/main/inbox) for custom schemas and missing history.
+
+## Agent 0.50 migration
+
+The discovery and trust subpaths now require 0.3. Stop registry writers and run the [reviewed offline cutover](https://github.com/absolutejs/agent-modules/tree/main/discovery). Publish approved descriptors with fresh signatures. Check the exact descriptor, endpoint, capability and caller with resolveDelegation before dispatch. The public registry moved to [v2 snapshots](https://absolutejs.github.io/agents/v2/agents/index.json).
+
+Use [scoped Trust evidence](https://github.com/absolutejs/agent-modules/tree/main/trust) for every policy check. Reissue reviewed proofs bound to the content digest, labels, sink and authenticated scope. Consume the returned snapshot. Keep external and model-derived text in data segments.

@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Migrate the registry offline and supply current host approval, exact delegation pins and scoped proof evidence.",
+						"manual": true
+					},
+					"summary": "Use live Discovery and scoped Trust 0.3 through Agent subpaths",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.50.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Stop workers, review outstanding deliveries and quarantine old event identities offline. Configure Inbox actor, permissions, codec and verified completion.",
 						"manual": true
 					},
