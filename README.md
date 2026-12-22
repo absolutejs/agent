@@ -182,3 +182,7 @@ For optional reputation gating install @absolutejs/agent-reputation 0.5 directly
 ## Migration to 0.52.0
 
 Use Agency 0.9 with a tenant-bound instance, operation authorization, trusted live policy revision and protected results. Review legacy pending actions offline and reissue approvals. Reuse a stable business key and exact inputs. Never automatically resubmit uncertain work. Upgrade Policy to 0.6, review tenant sources and activate by expected revision. Provide businessKey callbacks to A2A, MCP and WebMCP.
+
+## Migration to 0.53.0
+
+Upgrade Exchange to 0.8 and migrate all adapters. Configure verified tenant and caller guards, exact preparation, protected ledgers and live revocation checks. Quarantine historical receipts, reissue approvals and review uncertain operations before enabling traffic. The synthetic mode is only for offline tests. See the Agent Exchange 0.8 migration guide for review and recovery.

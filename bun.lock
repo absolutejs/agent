@@ -10,7 +10,7 @@
         "@absolutejs/agent-conformance": "^0.17.0",
         "@absolutejs/agent-control": "^0.8.1",
         "@absolutejs/agent-discovery": "^0.3.0",
-        "@absolutejs/agent-exchange": "^0.7.0",
+        "@absolutejs/agent-exchange": "^0.8.0",
         "@absolutejs/agent-inbox": "^0.5.0",
         "@absolutejs/agent-memory": "^0.3.0",
         "@absolutejs/agent-sandbox": "^0.4.0",
@@ -59,7 +59,7 @@
 
     "@absolutejs/agent-discovery": ["@absolutejs/agent-discovery@0.3.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-RPfqcy2pOjVvUOlGLhL8QrW8wofYQ1Ck043mjHyoCrXKkTVT1sWa5pyrsFw54vlcdBmRtCejPxYnBPMem9cCpg=="],
 
-    "@absolutejs/agent-exchange": ["@absolutejs/agent-exchange@0.7.0", "", { "dependencies": { "@absolutejs/a2a": "^0.6.0", "@absolutejs/agency": "^0.9.0", "@absolutejs/e2ee": "^0.8.1", "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0", "drizzle-orm": ">=1.0.0-rc.6 <2" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-67QEEG1X/KvP5WgiSO/WwHDKPooBwy8bCdHi3amUSRDcwNuKicdKg5WCkbdb4mWm5hcb9Nd5dc3R/tAFJiKRdA=="],
+    "@absolutejs/agent-exchange": ["@absolutejs/agent-exchange@0.8.0", "", { "dependencies": { "@absolutejs/a2a": "^0.6.0", "@absolutejs/agency": "^0.9.0", "@absolutejs/e2ee": "^0.8.1", "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0", "drizzle-orm": ">=1.0.0-rc.6 <2" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-6eMKHh/J2X4LijNGcymDzk9Fo+Q8z50NxGQyyuhibT48gzf/n9iz1aQIB+Dvfxuw0lu80AsNhqfhiuYBNcHCpw=="],
 
     "@absolutejs/agent-inbox": ["@absolutejs/agent-inbox@0.5.0", "", { "dependencies": { "@absolutejs/manifest": "^0.10.0", "typebox": "^1.4.8" }, "peerDependencies": { "@absolutejs/health": ">=0.6.0 <0.8.0", "drizzle-orm": ">=1.0.0-rc.6 <2" }, "optionalPeers": ["@absolutejs/health"] }, "sha512-pFdLF9cMO6Dc5Qkv5mSIFdfH+GRzHVdukHU8xgkvOy3m0b/9MShUfQGv5x6oA913r/GUVmA5UouuyGNfyL+rrA=="],
 
