@@ -128,3 +128,9 @@ Install @absolutejs/agent-runtime 0.4.x as a shared peer so Agent and Execution 
 Runtime 0.4 requires driverSpend for each step and a durable executor with submit, lookup and cancel. Bind paid steps to durable Billing policies using the supplied billingRunId. Verify missing transitions through recoverDriver. Pass the verified tenantId and userId to list, inspect and cancel. Execution workers and compensation require authorizeDispatch, live revocation checks and a fresh grant following verified non-application.
 
 Control 0.8 requires authorizeMutation on every live surface. Bind the grant to the verified operator, tenant and stable business intent. Use Reliability's PostgreSQL tool ledger and protected result storage. Verify target ownership and evidence in data.decideRun. A cancellation request only signals active work. Resolve unknown effects and compensations against the exact attempt before closing the run. See the individual packages for migration and recovery examples.
+
+## Migrating to 0.46
+
+The sandbox subpath now re-exports [Sandbox 0.3](https://github.com/absolutejs/agent-modules/tree/main/sandbox). Fence older workers, retire grants and reconcile all open keys before applying the Sandbox PostgreSQL schema. Supply authenticated scope, protected results, a host authorization, a live revocation check and an explicit JSON output projector. Standalone paid calls use Billing. Under a paid Execution handler, approve the exact sandbox action digest and share its permit using the execution classification.
+
+Use the pinned Egress adapter for HTTPS. For Linux, build the workspace helper from the Sandbox package and configure an audited image by digest for isolated process jobs. Keep process containers separate from tenant files and schedule expired-container cleanup. The memory store and fixture transports require synthetic mode. Run Doctor 0.69 with --agent --production and review the operator recovery procedure before rollout.

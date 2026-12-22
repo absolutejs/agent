@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/agent",
-  "version": "0.45.0",
+  "version": "0.46.0",
   "description": "The production-grade, provider-neutral agent stack for AbsoluteJS: auth, actions, runtime, sandboxing, trust, memory, inbox, discovery, MCP, A2A, policy, wallet limits, controls, and conformance.",
   "type": "module",
   "license": "BUSL-1.1",
@@ -163,7 +163,7 @@
     "@absolutejs/agent-exchange": "^0.6.6",
     "@absolutejs/agent-inbox": "^0.4.0",
     "@absolutejs/agent-memory": "^0.2.0",
-    "@absolutejs/agent-sandbox": "^0.2.4",
+    "@absolutejs/agent-sandbox": "^0.3.0",
     "@absolutejs/agent-trust": "^0.2.4",
     "@absolutejs/arazzo": "^0.1.5",
     "@absolutejs/manifest": "^0.10.0",

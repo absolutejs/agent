@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Migrate old grants, authorize each action, configure protected storage and use the verified Sandbox 0.3 adapters.",
+						"manual": true
+					},
+					"summary": "Adopt scoped Sandbox 0.3 and expose Linux workspace and process isolation",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.46.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Migrate verified owners, supply driverSpend and authorizeMutation, install one shared Runtime 0.4 peer, upgrade Execution to 0.17.1 and reconcile open work before enabling workers.",
 						"manual": true
 					},
