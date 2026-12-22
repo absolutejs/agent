@@ -153,3 +153,12 @@ before enabling writes. Use a fresh request epoch, verify the actor and scope,
 configure live encryption and bounded expiry, and authorize administration
 separately. Supply both expectedId and expectedVersion on updates. Drain
 versioned index changes via sync and verify cleanup after erasure.
+
+### Memory journal correction in 0.48.1
+
+Use 0.48.1 or later for database cutover. Version 0.48.0 reused the retired
+agent-memory@0.1.0 journal ID with the new SQL. The runner now verifies both
+known historical checksums, preserves the original journal and records
+agent-memory@0.3.0 separately. Unknown digests still block migration.
+The schema step never imports data. Review and quarantine prior requests
+and complete the offline import before enabling readers or writers.

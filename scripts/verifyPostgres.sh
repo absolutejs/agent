@@ -6,3 +6,4 @@ for i in {1..60};do if docker exec "$id" pg_isready -h 127.0.0.1 -U postgres -q;
 port=$(docker port "$id" 5432/tcp|cut -d: -f2)
 export DATABASE_URL="postgres://postgres:$pass@127.0.0.1:$port/postgres"
 AGENT_TEST_DATABASE_URL="$DATABASE_URL" bun scripts/verifyControl.mjs
+AGENT_TEST_DATABASE_URL="$DATABASE_URL" bun scripts/verifyMemory.mjs

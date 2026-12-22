@@ -145,3 +145,19 @@ test("preserve the A2A journal and add scope review without inferring owners", a
     await applyAgentPostgresMigrations(db.client, { modules: ["a2a"] }),
   ).toEqual({ applied: ["a2a@0.5.0"], skipped: ["a2a@0.2.2"] });
 });
+
+test("retired memory checksums remain pinned and mismatches fail closed", async () => {
+  const modules = ["agent-memory"] as const;
+  const [migration] = agentPostgresMigrations(modules);
+  expect(migration?.id).toBe("agent-memory@0.3.0");
+  expect(migration?.digest).toBe(
+    "7fb369d742f7225e1139ec4bb05bf69655b28da5451fc78a5ce7f4ba7ba22090",
+  );
+  for (const id of ["agent-memory@0.1.0", "agent-memory@0.3.0"]) {
+    const db = memoryClient(new Map([[id, "wrong"]]));
+    await expect(
+      applyAgentPostgresMigrations(db.client, { modules }),
+    ).rejects.toThrow("changed after it was applied");
+    expect(db.statements).toContain("ROLLBACK");
+  }
+});
