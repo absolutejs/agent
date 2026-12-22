@@ -120,3 +120,11 @@ The MCP entry point now re-exports MCP 0.37. Classify each tool and supply trust
 The a2a and webmcp subpaths now expose A2A 0.5 and WebMCP 0.4. Configure explicit classification, authenticated tenant and caller scope, approved A2A origins and separate durable write grants on both sides. Use the WebMCP server for passkey-approved external writes. Restrict local UI handlers to transient display changes. See the migration sections in [A2A](https://github.com/absolutejs/a2a#migrating-to-05) and [WebMCP](https://github.com/absolutejs/webmcp#migrating-to-04).
 
 The migration journal preserves a2a@0.2.2 and adds a2a@0.5.0. Apply Reliability TOOL_LEDGER_SCHEMA_SQL separately. Review and migrate existing task owners explicitly before restarting workers. Retain original Agent Exchange messages and business keys across delivery retries.
+
+## Migrating to 0.45
+
+Install @absolutejs/agent-runtime 0.4.x as a shared peer so Agent and Execution recognize the same cancellation and deferral errors. Upgrade the Execution peer to 0.17.1 or later in 0.17. Reconcile any cancellations that reached an unknown effect on 0.17.0. Stop older workers and reconcile legacy in-flight effects, compensation and operation keys against provider evidence. Keep historical migration checksums intact. Verify tenant and user ownership and use migrateAgentRunOwner on incomplete Runtime rows before resuming. Never infer ownership from a run ID.
+
+Runtime 0.4 requires driverSpend for each step and a durable executor with submit, lookup and cancel. Bind paid steps to durable Billing policies using the supplied billingRunId. Verify missing transitions through recoverDriver. Pass the verified tenantId and userId to list, inspect and cancel. Execution workers and compensation require authorizeDispatch, live revocation checks and a fresh grant following verified non-application.
+
+Control 0.8 requires authorizeMutation on every live surface. Bind the grant to the verified operator, tenant and stable business intent. Use Reliability's PostgreSQL tool ledger and protected result storage. Verify target ownership and evidence in data.decideRun. A cancellation request only signals active work. Resolve unknown effects and compensations against the exact attempt before closing the run. See the individual packages for migration and recovery examples.

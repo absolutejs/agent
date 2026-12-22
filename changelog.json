@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Migrate verified owners, supply driverSpend and authorizeMutation, install one shared Runtime 0.4 peer, upgrade Execution to 0.17.1 and reconcile open work before enabling workers.",
+						"manual": true
+					},
+					"summary": "Require scoped run ownership, durable dispatch and reviewed operator actions",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.45.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Classify tools, configure scoped delegation and migrate verified task ownership.",
 						"manual": true
 					},

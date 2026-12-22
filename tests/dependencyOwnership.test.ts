@@ -19,7 +19,7 @@ describe("Agent dependency ownership", () => {
     expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.8.1");
     expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.5.0");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
-      "^0.7.0",
+      "^0.8.0",
     );
     expect(packageContract.dependencies["@absolutejs/manifest"]).toBe(
       "^0.10.0",
@@ -42,10 +42,10 @@ describe("Agent dependency ownership", () => {
       packageContract.dependencies["@absolutejs/execution"],
     ).toBeUndefined();
     expect(packageContract.devDependencies["@absolutejs/execution"]).toBe(
-      "0.16.0",
+      "0.17.1",
     );
     expect(packageContract.peerDependencies["@absolutejs/execution"]).toBe(
-      ">=0.16.0 <0.17.0",
+      ">=0.17.1 <0.18.0",
     );
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/execution":/);
 
@@ -111,4 +111,29 @@ test("the Agent facade exposes the complete adapter profile", async () => {
   expect(conformance.executionAdapterSuites).toHaveLength(5);
   expect(conformance.passesExecutionAdapterConformance([])).toBe(false);
   expect(() => conformance.inspectAgentConformance([])).toThrow();
+});
+
+test("Agent exposes scoped recovery through the supported subpaths", async () => {
+  expect(
+    packageContract.dependencies["@absolutejs/agent-runtime"],
+  ).toBeUndefined();
+  expect(packageContract.devDependencies["@absolutejs/agent-runtime"]).toBe(
+    "0.4.0",
+  );
+  expect(packageContract.peerDependencies["@absolutejs/agent-runtime"]).toBe(
+    ">=0.4.0 <0.5.0",
+  );
+  expect(lock).not.toContain('/@absolutejs/agent-runtime"');
+  const runtime = await import("../src/runtime");
+  const execution = await import("../src/execution");
+  const control = await import("../src/control");
+  expect(runtime.migrateAgentRunOwner).toBeFunction();
+  expect(execution.reviewCompensation).toBeFunction();
+  expect(control.createAgentControlConsoleHandler).toBeFunction();
+  expect(() =>
+    execution.createAgentRuntimeEffectExecutor({
+      authorize: async () => ({ actionId: "a", inputDigest: "d" }),
+      store: execution.createMemoryEffectStore(),
+    }),
+  ).toThrow();
 });
