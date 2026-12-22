@@ -24,7 +24,7 @@ describe("Agent dependency ownership", () => {
     expect(packageContract.dependencies["@absolutejs/manifest"]).toBe(
       "^0.10.0",
     );
-    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.36.1");
+    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.37.0");
     expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.5.0");
     expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.13.1");
 

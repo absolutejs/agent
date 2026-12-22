@@ -5,6 +5,23 @@
 		{
 			"changes": [
 				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Classify tools and migrate server grants, client policy and custom task claims before upgrading.",
+						"manual": true
+					},
+					"summary": "Adopt MCP 0.37 durable write approvals and fenced task cancellation",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.43.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "added",
 					"summary": "Health checks for @absolutejs/health at @absolutejs/agent/health: createAgentHealthChecks gives Agent's own checks (the purchase orchestrator's store, wallet, installation and effect-queue calls, and purchases stranded after their spend was approved) plus the checks of MCP, Wallet, A2A, WebMCP and Agent Exchange, each with its own options or false to leave it out. createAgentPurchaseOrchestrator records its calls; a wallet refusal doesn't count",
 					"symbols": [

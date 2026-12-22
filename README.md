@@ -110,3 +110,7 @@ Upgrade the Execution peer to 0.16.x before enabling new workers. Use Agent Conf
 Agent now re-exports Wallet 0.12. Upgrade direct Wallet dependencies together and inspect custom stores with inspectWalletFundingPolicy before enabling funding. Existing built-in stores supply atomic funding. For a custom store implement withFundingTransaction using one database transaction, locking both accounts and the idempotency key. Roll back if the callback throws. Use postgresFundingTransaction with a transaction-bound store where appropriate. Only declare atomicFundingPolicy when the store itself enforces policy, replay checks and journal writes atomically.
 
 Exercise direct funding and signed provider delivery in staging. Verify that replay returns the original transaction, conflicting input fails and failed writes leave both account balances unchanged. Keep funding paused on unsupported stores. The capability report alone cannot prove database isolation.
+
+## Migrating to Agent 0.43
+
+The MCP entry point now re-exports MCP 0.37. Classify each tool and supply trusted authorizeWrite on servers and authorizeTool on clients. Provision Reliability 0.2.3 TOOL_LEDGER_SCHEMA_SQL and protected result storage before accepting writes. Keep Agency policies in place. Drain older task workers before adopting atomic claims and cancellation requests. See the [MCP migration guide](https://github.com/absolutejs/mcp#migrating-to-037).
