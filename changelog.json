@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Verify and import legacy records offline, set a fresh request epoch and authorize shared memory explicitly.",
+						"manual": true
+					},
+					"summary": "Upgrade the memory facade to scoped Agent Memory 0.3.",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.48.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Verify the supervisor host and reissue image-bound grants before switching backends.",
 						"manual": true
 					},

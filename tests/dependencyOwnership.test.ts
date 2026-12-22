@@ -154,3 +154,22 @@ test("Sandbox facade requires scoped durable wiring and exposes Linux adapters",
     ),
   ).toThrow();
 });
+
+test("Memory facade exposes reviewed cutover and versioned delivery", async () => {
+  expect(packageContract.dependencies["@absolutejs/agent-memory"]).toBe(
+    "^0.3.0",
+  );
+  const memory = await import("../src/memory");
+  expect(memory.agentMemoryQuarantineSql()).toContain("quarantine");
+  const service = memory.createAgentMemory({
+    mode: "synthetic",
+    epoch: "fixture3",
+    verifyActor: () => true,
+    authorize: () => true,
+    store: memory.createMemoryAgentMemoryStore(),
+  });
+  expect(service.migrate).toBeFunction();
+  await expect(
+    service.sync({ tenantId: "t", agentId: "a", userId: "u" }),
+  ).rejects.toThrow();
+});

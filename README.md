@@ -144,3 +144,12 @@ fresh private state directory, verify old ownership before offline import,
 bind grants to runtime.image and await runtime.close() at shutdown. Docker
 requires the configured runtime and native architecture. KVM requires a
 separately pinned Linux kernel. Continue using durable operation receipts.
+
+## Migrating to 0.48
+
+The memory entry now re-exports Agent Memory 0.3. Follow the
+[offline cutover guide](https://github.com/absolutejs/agent-modules/tree/main/memory)
+before enabling writes. Use a fresh request epoch, verify the actor and scope,
+configure live encryption and bounded expiry, and authorize administration
+separately. Supply both expectedId and expectedVersion on updates. Drain
+versioned index changes via sync and verify cleanup after erasure.
