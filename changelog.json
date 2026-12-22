@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Classify tools, configure scoped delegation and migrate verified task ownership.",
+						"manual": true
+					},
+					"summary": "Adopt A2A 0.5 and WebMCP 0.4 with scoped execution",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.44.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Classify tools and migrate server grants, client policy and custom task claims before upgrading.",
 						"manual": true
 					},

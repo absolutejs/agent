@@ -114,3 +114,9 @@ Exercise direct funding and signed provider delivery in staging. Verify that rep
 ## Migrating to Agent 0.43
 
 The MCP entry point now re-exports MCP 0.37. Classify each tool and supply trusted authorizeWrite on servers and authorizeTool on clients. Provision Reliability 0.2.3 TOOL_LEDGER_SCHEMA_SQL and protected result storage before accepting writes. Keep Agency policies in place. Drain older task workers before adopting atomic claims and cancellation requests. See the [MCP migration guide](https://github.com/absolutejs/mcp#migrating-to-037).
+
+## Migrating to 0.44
+
+The a2a and webmcp subpaths now expose A2A 0.5 and WebMCP 0.4. Configure explicit classification, authenticated tenant and caller scope, approved A2A origins and separate durable write grants on both sides. Use the WebMCP server for passkey-approved external writes. Restrict local UI handlers to transient display changes. See the migration sections in [A2A](https://github.com/absolutejs/a2a#migrating-to-05) and [WebMCP](https://github.com/absolutejs/webmcp#migrating-to-04).
+
+The migration journal preserves a2a@0.2.2 and adds a2a@0.5.0. Apply Reliability TOOL_LEDGER_SCHEMA_SQL separately. Review and migrate existing task owners explicitly before restarting workers. Retain original Agent Exchange messages and business keys across delivery retries.

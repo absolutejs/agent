@@ -105,6 +105,28 @@ const definitions = [
     module: "a2a",
     packageName: "@absolutejs/a2a",
     packageVersion: "0.2.2",
+    // Never regenerate a journaled migration from a newer dependency.
+    sql: `CREATE SCHEMA IF NOT EXISTS a2a;
+CREATE TABLE IF NOT EXISTS a2a.tasks (
+  task_id text PRIMARY KEY,
+  authorization_key text NOT NULL,
+  context_id text NOT NULL,
+  state text NOT NULL,
+  labels jsonb NOT NULL DEFAULT '{}'::jsonb,
+  data jsonb NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+ALTER TABLE a2a.tasks ADD COLUMN IF NOT EXISTS labels jsonb NOT NULL DEFAULT '{}'::jsonb;
+CREATE INDEX IF NOT EXISTS a2a_tasks_owner_idx ON a2a.tasks (authorization_key, updated_at DESC);
+CREATE INDEX IF NOT EXISTS a2a_tasks_context_idx ON a2a.tasks (authorization_key, context_id);
+CREATE INDEX IF NOT EXISTS a2a_tasks_labels_idx ON a2a.tasks USING gin (labels);`,
+  },
+  {
+    id: "a2a@0.5.0",
+    module: "a2a",
+    packageName: "@absolutejs/a2a",
+    packageVersion: "0.5.0",
     sql: a2aPostgresSchemaSql(),
   },
   {

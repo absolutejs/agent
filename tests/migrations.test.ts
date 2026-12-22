@@ -131,3 +131,17 @@ test("existing MCP journal entries upgrade without changing their published dige
     await applyAgentPostgresMigrations(database.client, { modules: ["mcp"] }),
   ).toEqual({ applied: ["mcp@0.17.0"], skipped: ["mcp@0.10.1"] });
 });
+
+test("preserve the A2A journal and add scope review without inferring owners", async () => {
+  const db = memoryClient(
+    new Map([
+      [
+        "a2a@0.2.2",
+        "cbec340e3d48dc4e8f31b8a56aa68e96e3a2813ee8b4331d9e239c3a25d4755c",
+      ],
+    ]),
+  );
+  expect(
+    await applyAgentPostgresMigrations(db.client, { modules: ["a2a"] }),
+  ).toEqual({ applied: ["a2a@0.5.0"], skipped: ["a2a@0.2.2"] });
+});

@@ -17,7 +17,7 @@ describe("Agent dependency ownership", () => {
       "^0.16.0",
     );
     expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.8.1");
-    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.4.2");
+    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.5.0");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
       "^0.7.0",
     );
