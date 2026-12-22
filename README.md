@@ -178,3 +178,7 @@ Use [scoped Trust evidence](https://github.com/absolutejs/agent-modules/tree/mai
 Use Execution 0.18.x with Agent Conformance 0.17.x. This replaces earlier adapter upgrade instructions. Stop older writers first. Retain historical effects for lookup and review. Custom registry and installation stores must compare updatedAt on each save, accept null only on insert and reject stale writes. Rerun every required suite against the exact installed descriptor and independently verify the original test times, issuer, reference, expiry and revocation on each authorization.
 
 For optional reputation gating install @absolutejs/agent-reputation 0.5 directly. Review 0.4 evidence offline and import only independently verified events. Pass createReputationGate as reputation to createEffectAdapterExecutionHandler from @absolutejs/agent/execution. This gates new effects and compensation. Keep read-only reconciliation available during review.
+
+## Migration to 0.52.0
+
+Use Agency 0.9 with a tenant-bound instance, operation authorization, trusted live policy revision and protected results. Review legacy pending actions offline and reissue approvals. Reuse a stable business key and exact inputs. Never automatically resubmit uncertain work. Upgrade Policy to 0.6, review tenant sources and activate by expected revision. Provide businessKey callbacks to A2A, MCP and WebMCP.

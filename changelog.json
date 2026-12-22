@@ -7,6 +7,23 @@
 				{
 					"kind": "breaking",
 					"migration": {
+						"instruction": "Use Agency 0.9 with a tenant-bound instance, operation authorization, trusted live policy revision and protected results. Review legacy pending actions offline and reissue approvals. Reuse a stable business key and exact inputs. Never automatically resubmit uncertain work. Upgrade Policy to 0.6, review tenant sources and activate by expected revision. Provide businessKey callbacks to A2A, MCP and WebMCP.",
+						"manual": true
+					},
+					"summary": "Migrate to tenant-scoped Agency 0.9 with fenced execution and protected result replay.",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.52.0"
+		},
+		{
+			"changes": [
+				{
+					"kind": "breaking",
+					"migration": {
 						"instruction": "Update the Execution peer, migrate store revision checks and recertify live adapters.",
 						"manual": true
 					},
