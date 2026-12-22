@@ -161,3 +161,19 @@ test("retired memory checksums remain pinned and mismatches fail closed", async 
     expect(db.statements).toContain("ROLLBACK");
   }
 });
+
+test("retired Inbox checksums remain pinned and mismatches fail closed", async () => {
+  const modules = ["agent-inbox"] as const;
+  const [migration] = agentPostgresMigrations(modules);
+  expect(migration?.id).toBe("agent-inbox@0.5.0");
+  expect(migration?.digest).toBe(
+    "662a0bfc5a85d5bc342ace4a3db6060bf1af2b17a1f384c566618a45e2d9b452",
+  );
+  for (const id of ["agent-inbox@0.1.0", "agent-inbox@0.5.0"]) {
+    const db = memoryClient(new Map([[id, "wrong"]]));
+    await expect(
+      applyAgentPostgresMigrations(db.client, { modules }),
+    ).rejects.toThrow("changed after it was applied");
+    expect(db.statements).toContain("ROLLBACK");
+  }
+});

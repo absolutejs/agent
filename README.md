@@ -162,3 +162,7 @@ known historical checksums, preserves the original journal and records
 agent-memory@0.3.0 separately. Unknown digests still block migration.
 The schema step never imports data. Review and quarantine prior requests
 and complete the offline import before enabling readers or writers.
+
+## Upgrading Inbox in Agent 0.49
+
+Stop old workers and intake. The migration runner verifies the original journal and creates the separate Inbox 0.5 schema. It leaves earlier data untouched. Review ownership and outstanding deliveries, then run `agentInboxQuarantineSql()` from `@absolutejs/agent/inbox` offline before enabling traffic. Re-register approved triggers with verified streams and future schedule times. Configure live authorization, a protected codec, regular expiry sweeps and reviewed recovery. Use Runtime lookup for uncertain starts. Follow the [Inbox migration guide](https://github.com/absolutejs/agent-modules/tree/main/inbox) for custom schemas and missing history.

@@ -7,3 +7,5 @@ port=$(docker port "$id" 5432/tcp|cut -d: -f2)
 export DATABASE_URL="postgres://postgres:$pass@127.0.0.1:$port/postgres"
 AGENT_TEST_DATABASE_URL="$DATABASE_URL" bun scripts/verifyControl.mjs
 AGENT_TEST_DATABASE_URL="$DATABASE_URL" bun scripts/verifyMemory.mjs
+
+AGENT_TEST_DATABASE_URL="$DATABASE_URL" bun scripts/verifyInbox.mjs

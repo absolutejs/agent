@@ -173,3 +173,21 @@ test("Memory facade exposes reviewed cutover and versioned delivery", async () =
     service.sync({ tenantId: "t", agentId: "a", userId: "u" }),
   ).rejects.toThrow();
 });
+
+test("Inbox uses durable scoped delivery", async () => {
+  expect(packageContract.dependencies["@absolutejs/agent-inbox"]).toBe(
+    "^0.5.0",
+  );
+  const inbox = await import("../src/inbox");
+  expect(inbox.agentInboxQuarantineSql()).toContain("quarantine");
+  expect(
+    inbox.createAgentInbox({
+      actor: { tenantId: "t", userId: "u", agentId: "a" },
+      mode: "synthetic",
+      verifyActor: () => true,
+      authorize: () => true,
+      verifiers: {},
+      store: inbox.createMemoryAgentInboxStore(),
+    }).reconcile,
+  ).toBeFunction();
+});

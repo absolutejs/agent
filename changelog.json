@@ -5,6 +5,23 @@
 		{
 			"changes": [
 				{
+					"kind": "breaking",
+					"migration": {
+						"instruction": "Stop workers, review outstanding deliveries and quarantine old event identities offline. Configure Inbox actor, permissions, codec and verified completion.",
+						"manual": true
+					},
+					"summary": "Adopt Inbox 0.5 with scoped delivery and a separate migration journal entry",
+					"symbols": [
+						"AGENT_STACK_PACKAGES"
+					]
+				}
+			],
+			"date": "2026-12-22",
+			"version": "0.49.0"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Preserve both historical Memory journal checksums and apply the separate v3 schema exactly once.",
 					"symbols": [

@@ -2,7 +2,6 @@ import { createHash } from "node:crypto";
 import { a2aPostgresSchemaSql } from "@absolutejs/a2a";
 import { agencyPostgresMigrations } from "@absolutejs/agency";
 import { agentControlPostgresSchemaSql } from "@absolutejs/agent-control";
-import { agentInboxPostgresSchemaSql } from "@absolutejs/agent-inbox";
 import { agentRuntimePostgresSchemaSql } from "@absolutejs/agent-runtime";
 import { executionPostgresMigrations } from "@absolutejs/execution";
 import { mcpPostgresMigrations } from "@absolutejs/mcp";
@@ -88,11 +87,11 @@ const definitions = [
     sql: "CREATE SCHEMA IF NOT EXISTS agent_memory_v3;\n DO $$ BEGIN IF to_regclass('agent_memory_v3.records') IS NOT NULL AND to_regclass('agent_memory_v3.policies') IS NULL THEN RAISE EXCEPTION 'Use a fresh reviewed memory schema'; END IF; END $$;\n CREATE TABLE IF NOT EXISTS agent_memory_v3.policies(tenant_id text PRIMARY KEY,epoch text NOT NULL,destination text NOT NULL,generation int NOT NULL DEFAULT 0);\n CREATE TABLE IF NOT EXISTS agent_memory_v3.records(id text PRIMARY KEY,tenant_id text NOT NULL,namespace text NOT NULL,user_id text NOT NULL DEFAULT '',agent_id text NOT NULL DEFAULT '',run_id text NOT NULL DEFAULT '',memory_key text NOT NULL,version integer NOT NULL,expires_at timestamptz,document jsonb NOT NULL,updated_at timestamptz NOT NULL,authors jsonb NOT NULL, UNIQUE (tenant_id,namespace,user_id,agent_id,run_id,memory_key));\n CREATE INDEX IF NOT EXISTS agent_memory_expiry_idx ON agent_memory_v3.records(expires_at) WHERE expires_at IS NOT NULL;\n CREATE INDEX IF NOT EXISTS agent_memory_subject_idx ON agent_memory_v3.records(tenant_id,user_id);\n CREATE TABLE IF NOT EXISTS agent_memory_v3.requests(tenant_id text NOT NULL,request_id text NOT NULL,binding text,record_id text,version int,PRIMARY KEY(tenant_id,request_id));\n CREATE INDEX IF NOT EXISTS memory_request_record_idx ON agent_memory_v3.requests(record_id);\n CREATE TABLE IF NOT EXISTS agent_memory_v3.identities(digest text PRIMARY KEY);\n CREATE TABLE IF NOT EXISTS agent_memory_v3.outbox(tenant_id text NOT NULL,id text PRIMARY KEY,version int NOT NULL,operation text NOT NULL,queued_at timestamptz NOT NULL DEFAULT clock_timestamp());\n CREATE INDEX IF NOT EXISTS memory_outbox_idx ON agent_memory_v3.outbox(tenant_id,queued_at);\n CREATE TABLE IF NOT EXISTS agent_memory_v3.quarantine(digest text PRIMARY KEY);",
   },
   {
-    id: "agent-inbox@0.1.0",
+    id: "agent-inbox@0.5.0",
     module: "agent-inbox",
     packageName: "@absolutejs/agent-inbox",
-    packageVersion: "0.1.0",
-    sql: agentInboxPostgresSchemaSql(),
+    packageVersion: "0.5.0",
+    sql: "CREATE SCHEMA IF NOT EXISTS agent_inbox_v5;\n DO $$ BEGIN IF to_regclass('agent_inbox_v5.messages') IS NOT NULL AND to_regclass('agent_inbox_v5.events') IS NULL THEN RAISE EXCEPTION 'Use a fresh Inbox schema'; END IF; END $$;\n CREATE TABLE IF NOT EXISTS agent_inbox_v5.locks(tenant_id text PRIMARY KEY, generation bigint NOT NULL DEFAULT 0);\n CREATE TABLE IF NOT EXISTS agent_inbox_v5.subscriptions(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\nCREATE TABLE IF NOT EXISTS agent_inbox_v5.schedules(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\nCREATE TABLE IF NOT EXISTS agent_inbox_v5.messages(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\nCREATE TABLE IF NOT EXISTS agent_inbox_v5.events(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\nCREATE TABLE IF NOT EXISTS agent_inbox_v5.reviews(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\nCREATE TABLE IF NOT EXISTS agent_inbox_v5.quarantine(tenant_id text NOT NULL,id text NOT NULL,document jsonb NOT NULL,PRIMARY KEY(tenant_id,id));\n CREATE INDEX IF NOT EXISTS inbox_message_due ON agent_inbox_v5.messages(tenant_id,(document->>'status'),(document->>'notBefore'));\n CREATE INDEX IF NOT EXISTS inbox_message_origin ON agent_inbox_v5.messages(tenant_id,(document->>'origin'),(document->>'subscriptionId'));\n CREATE INDEX IF NOT EXISTS inbox_schedule_due ON agent_inbox_v5.schedules(tenant_id,(document->>'nextAt'));\n CREATE INDEX IF NOT EXISTS inbox_stream ON agent_inbox_v5.subscriptions(tenant_id,(document->>'source'),(document->>'stream'));",
   },
   ...mcpPostgresMigrations().map((migration) => ({
     ...migration,
@@ -215,6 +214,22 @@ const migrationDisposition = async (
     )
       throw new Error(
         "Agent migration agent-memory@0.1.0 changed after it was applied",
+      );
+  }
+  if (migration.id === "agent-inbox@0.5.0") {
+    const prior = await client.query<{ digest: string }>(
+      `SELECT digest FROM ${JOURNAL_TABLE} WHERE id = $1 FOR UPDATE`,
+      ["agent-inbox@0.1.0"],
+    );
+    if (
+      prior.rows.some(
+        (row) =>
+          row.digest !==
+          "edebac2c292e171a0e4e81427b8aee3a5fcc1d3510035787bf6ad5ca14e15761",
+      )
+    )
+      throw new Error(
+        "Agent migration agent-inbox@0.1.0 changed after it was applied",
       );
   }
   const existing = await client.query<{ digest: string }>(
