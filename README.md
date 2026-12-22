@@ -134,3 +134,13 @@ Control 0.8 requires authorizeMutation on every live surface. Bind the grant to 
 The sandbox subpath now re-exports [Sandbox 0.3](https://github.com/absolutejs/agent-modules/tree/main/sandbox). Fence older workers, retire grants and reconcile all open keys before applying the Sandbox PostgreSQL schema. Supply authenticated scope, protected results, a host authorization, a live revocation check and an explicit JSON output projector. Standalone paid calls use Billing. Under a paid Execution handler, approve the exact sandbox action digest and share its permit using the execution classification.
 
 Use the pinned Egress adapter for HTTPS. For Linux, build the workspace helper from the Sandbox package and configure an audited image by digest for isolated process jobs. Keep process containers separate from tenant files and schedule expired-container cleanup. The memory store and fixture transports require synthetic mode. Run Doctor 0.69 with --agent --production and review the operator recovery procedure before rollout.
+
+## Migrating to 0.47
+
+The sandbox entry now exports Sandbox 0.4. Use inspectSandboxHost and
+createManagedSandboxRuntime from @absolutejs/agent/sandbox. Run the host
+probe under the supervisor account before enabling traffic. Provision a
+fresh private state directory, verify old ownership before offline import,
+bind grants to runtime.image and await runtime.close() at shutdown. Docker
+requires the configured runtime and native architecture. KVM requires a
+separately pinned Linux kernel. Continue using durable operation receipts.

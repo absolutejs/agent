@@ -140,9 +140,11 @@ test("Agent exposes scoped recovery through the supported subpaths", async () =>
 
 test("Sandbox facade requires scoped durable wiring and exposes Linux adapters", async () => {
   expect(packageContract.dependencies["@absolutejs/agent-sandbox"]).toBe(
-    "^0.3.0",
+    "^0.4.0",
   );
   const sandbox = await import("../src/sandbox");
+  expect(sandbox.createManagedSandboxRuntime).toBeFunction();
+  expect(sandbox.inspectSandboxHost).toBeFunction();
   expect(sandbox.createLinuxWorkspaceAdapter).toBeFunction();
   expect(sandbox.createLinuxProcessAdapter).toBeFunction();
   expect(sandbox.sandboxBinding).toBeFunction();
