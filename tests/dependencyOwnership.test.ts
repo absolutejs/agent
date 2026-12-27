@@ -50,9 +50,9 @@ describe("Agent dependency ownership", () => {
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/execution":/);
 
     expect(packageContract.dependencies["@absolutejs/auth"]).toBeUndefined();
-    expect(packageContract.devDependencies["@absolutejs/auth"]).toBe("0.113.0");
+    expect(packageContract.devDependencies["@absolutejs/auth"]).toBe("0.122.1");
     expect(packageContract.peerDependencies["@absolutejs/auth"]).toBe(
-      ">=0.111.0 <0.114.0",
+      ">=0.111.0 <0.123.0",
     );
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/auth":/);
   });
