@@ -42,7 +42,7 @@ describe("Agent dependency ownership", () => {
       packageContract.dependencies["@absolutejs/execution"],
     ).toBeUndefined();
     expect(packageContract.devDependencies["@absolutejs/execution"]).toBe(
-      "0.18.0",
+      "0.18.1",
     );
     expect(packageContract.peerDependencies["@absolutejs/execution"]).toBe(
       ">=0.18.0 <0.19.0",
