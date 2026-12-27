@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Browser code can import the adapter setup helpers from @absolutejs/agent/execution/setup; uses Execution 0.18.2"
+				}
+			],
+			"date": "2026-12-27",
+			"version": "0.53.2"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Hosts that start together and register the same effect adapters no longer fail: Execution 0.18.1",
 					"symbols": [
