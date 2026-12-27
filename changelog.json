@@ -5,6 +5,19 @@
 		{
 			"changes": [
 				{
+					"kind": "fixed",
+					"summary": "Hosts that start together and register the same effect adapters no longer fail: Execution 0.18.1",
+					"symbols": [
+						"createEffectAdapterRegistry"
+					]
+				}
+			],
+			"date": "2026-12-27",
+			"version": "0.53.1"
+		},
+		{
+			"changes": [
+				{
 					"kind": "breaking",
 					"migration": {
 						"instruction": "Upgrade Exchange to 0.8 and migrate all adapters. Configure verified tenant and caller guards, exact preparation, protected ledgers and live revocation checks. Quarantine historical receipts, reissue approvals and review uncertain operations before enabling traffic.",
