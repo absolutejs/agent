@@ -5,6 +5,32 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Install the whole stack in the connection's own schema with { prefixed: true }, for an app that may not create schemas",
+					"symbols": [
+						"agentPostgresPrefixes",
+						"AgentCommerceTables"
+					]
+				},
+				{
+					"kind": "changed",
+					"summary": "Take { prefix } or { prefixed: true } as well as a schema name; nothing changes for current callers",
+					"symbols": [
+						"agentPurchaseIntentDrizzleSchema",
+						"createDrizzleAgentPurchaseIntentStore",
+						"agentPurchaseIntentsPostgresSchemaSql",
+						"createPostgresAgentPurchaseIntentStore",
+						"agentPostgresMigrations",
+						"ApplyAgentPostgresMigrationsOptions"
+					]
+				}
+			],
+			"date": "2026-12-28",
+			"version": "0.53.4"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Accepts @absolutejs/auth up to 0.122"
 				}

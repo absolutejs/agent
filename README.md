@@ -186,3 +186,19 @@ Use Agency 0.9 with a tenant-bound instance, operation authorization, trusted li
 ## Migration to 0.53.0
 
 Upgrade Exchange to 0.8 and migrate all adapters. Configure verified tenant and caller guards, exact preparation, protected ledgers and live revocation checks. Quarantine historical receipts, reissue approvals and review uncertain operations before enabling traffic. The synthetic mode is only for offline tests. See the Agent Exchange 0.8 migration guide for review and recovery.
+
+## Apps that may not create schemas
+
+On a shared database an app usually owns one schema and may not make more. Put
+the whole stack in the connection's own schema instead, and give each store the
+same prefix:
+
+```ts
+import {
+  agentPostgresPrefixes,
+  applyAgentPostgresMigrations,
+} from "@absolutejs/agent/migrations";
+
+await applyAgentPostgresMigrations(client, { prefixed: true });
+// and `namespace: agentPostgresPrefixes.agency` when you create Agency's store
+```

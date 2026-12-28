@@ -1,3 +1,4 @@
+import { tablesOf, type AgentCommerceTables } from "./tables";
 import {
   effectAdapterExecutionInputDigest,
   type EffectAdapterCredentialInstallation,
@@ -18,6 +19,7 @@ import {
   customType,
   index,
   pgSchema,
+  pgTable,
   text,
   uniqueIndex,
   type PgAsyncDatabase,
@@ -141,14 +143,6 @@ export const createMemoryAgentPurchaseIntentStore =
     };
   };
 
-const namespaceOf = (namespace: string) => {
-  if (!/^[a-z_][a-z0-9_]*$/.test(namespace))
-    throw new AgentPurchaseIntentError(
-      "Purchase intent namespace must be a simple identifier",
-    );
-  return namespace;
-};
-
 type AnyPgDatabase = PgAsyncDatabase<any, any>;
 const portableJsonb = customType<{ data: unknown; driverData: unknown }>({
   dataType: () => "jsonb",
@@ -160,11 +154,12 @@ const encodedJsonb = <Value>(value: Value) =>
   sql<Value>`${JSON.stringify(value)}::text::jsonb`;
 
 export const agentPurchaseIntentDrizzleSchema = (
-  namespace = "agent_commerce",
+  namespace: AgentCommerceTables = "agent_commerce",
 ) => {
-  const schema = pgSchema(namespaceOf(namespace));
-  const purchaseIntents = schema.table(
-    "purchase_intents",
+  const { own, schema } = tablesOf(namespace);
+  const table = (schema ? pgSchema(schema).table : pgTable) as typeof pgTable;
+  const purchaseIntents = table(
+    `${own}purchase_intents`,
     {
       created_at: bigint({ mode: "number" }).notNull(),
       data: portableJsonb().$type<AgentPurchaseIntent>().notNull(),
@@ -177,19 +172,19 @@ export const agentPurchaseIntentDrizzleSchema = (
       updated_at: bigint({ mode: "number" }).notNull(),
     },
     (table) => [
-      uniqueIndex("purchase_intents_tenant_idempotency_idx").on(
+      uniqueIndex(`${own}purchase_intents_tenant_idempotency_idx`).on(
         table.tenant_id,
         table.idempotency_key,
       ),
-      uniqueIndex("purchase_intents_tenant_purchase_idx").on(
+      uniqueIndex(`${own}purchase_intents_tenant_purchase_idx`).on(
         table.tenant_id,
         table.purchase_id,
       ),
-      index("purchase_intents_inventory_idx").on(
+      index(`${own}purchase_intents_inventory_idx`).on(
         table.tenant_id,
         table.created_at.desc(),
       ),
-      index("purchase_intents_owner_idx").on(
+      index(`${own}purchase_intents_owner_idx`).on(
         table.owner_id,
         table.created_at.desc(),
       ),
@@ -201,7 +196,7 @@ export const agentPurchaseIntentDrizzleSchema = (
 
 export const createDrizzleAgentPurchaseIntentStore = <DB extends AnyPgDatabase>(
   db: DB,
-  options: { namespace?: string } = {},
+  options: { namespace?: AgentCommerceTables } = {},
 ): AgentPurchaseIntentStore => {
   const { purchaseIntents } = agentPurchaseIntentDrizzleSchema(
     options.namespace,
@@ -282,11 +277,11 @@ export const createDrizzleAgentPurchaseIntentStore = <DB extends AnyPgDatabase>(
 };
 
 export const agentPurchaseIntentsPostgresSchemaSql = (
-  namespace = "agent_commerce",
+  namespace: AgentCommerceTables = "agent_commerce",
 ) => {
-  const ns = namespaceOf(namespace);
-  return `CREATE SCHEMA IF NOT EXISTS ${ns};
-CREATE TABLE IF NOT EXISTS ${ns}.purchase_intents (
+  const { at, create, own } = tablesOf(namespace);
+  return `${create}
+CREATE TABLE IF NOT EXISTS ${at}purchase_intents (
   purchase_id text PRIMARY KEY,
   tenant_id text NOT NULL,
   owner_id text NOT NULL,
@@ -299,8 +294,8 @@ CREATE TABLE IF NOT EXISTS ${ns}.purchase_intents (
   UNIQUE (tenant_id, idempotency_key),
   UNIQUE (tenant_id, purchase_id)
 );
-CREATE INDEX IF NOT EXISTS purchase_intents_inventory_idx ON ${ns}.purchase_intents (tenant_id, created_at DESC);
-CREATE INDEX IF NOT EXISTS purchase_intents_owner_idx ON ${ns}.purchase_intents (owner_id, created_at DESC);`;
+CREATE INDEX IF NOT EXISTS ${own}purchase_intents_inventory_idx ON ${at}purchase_intents (tenant_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS ${own}purchase_intents_owner_idx ON ${at}purchase_intents (owner_id, created_at DESC);`;
 };
 
 type AgentPurchaseIntentRow = { data: AgentPurchaseIntent | string };
@@ -313,15 +308,15 @@ const parseRow = (row: AgentPurchaseIntentRow | undefined) => {
 
 export const createPostgresAgentPurchaseIntentStore = (options: {
   client: ExecutionSqlClient;
-  namespace?: string;
+  namespace?: AgentCommerceTables;
 }): AgentPurchaseIntentStore => {
-  const ns = namespaceOf(options.namespace ?? "agent_commerce");
+  const { at } = tablesOf(options.namespace ?? "agent_commerce");
   return {
     get: async (tenantId, purchaseId) =>
       parseRow(
         (
           await options.client.query<AgentPurchaseIntentRow>(
-            `SELECT data FROM ${ns}.purchase_intents WHERE tenant_id = $1 AND purchase_id = $2`,
+            `SELECT data FROM ${at}purchase_intents WHERE tenant_id = $1 AND purchase_id = $2`,
             [tenantId, purchaseId],
           )
         ).rows[0],
@@ -330,7 +325,7 @@ export const createPostgresAgentPurchaseIntentStore = (options: {
       parseRow(
         (
           await options.client.query<AgentPurchaseIntentRow>(
-            `SELECT data FROM ${ns}.purchase_intents WHERE tenant_id = $1 AND idempotency_key = $2`,
+            `SELECT data FROM ${at}purchase_intents WHERE tenant_id = $1 AND idempotency_key = $2`,
             [tenantId, idempotencyKey],
           )
         ).rows[0],
@@ -353,23 +348,23 @@ export const createPostgresAgentPurchaseIntentStore = (options: {
       values.push(input.limit);
       const where = clauses.length > 0 ? ` WHERE ${clauses.join(" AND ")}` : "";
       const result = await options.client.query<AgentPurchaseIntentRow>(
-        `SELECT data FROM ${ns}.purchase_intents${where} ORDER BY created_at DESC LIMIT $${values.length}`,
+        `SELECT data FROM ${at}purchase_intents${where} ORDER BY created_at DESC LIMIT $${values.length}`,
         values,
       );
       return result.rows.map((row) => parseRow(row)!);
     },
     save: async (intent) => {
       const result = await options.client.query<{ purchase_id: string }>(
-        `INSERT INTO ${ns}.purchase_intents
+        `INSERT INTO ${at}purchase_intents
           (purchase_id, tenant_id, owner_id, idempotency_key, status, input_digest, data, created_at, updated_at)
          VALUES ($1, $2, $3, $4, $5, $6, $7::jsonb, $8, $9)
          ON CONFLICT (purchase_id) DO UPDATE SET
           status = excluded.status,
           data = excluded.data,
           updated_at = excluded.updated_at
-         WHERE ${ns}.purchase_intents.tenant_id = excluded.tenant_id
-           AND ${ns}.purchase_intents.input_digest = excluded.input_digest
-           AND ${ns}.purchase_intents.idempotency_key = excluded.idempotency_key
+         WHERE ${at}purchase_intents.tenant_id = excluded.tenant_id
+           AND ${at}purchase_intents.input_digest = excluded.input_digest
+           AND ${at}purchase_intents.idempotency_key = excluded.idempotency_key
          RETURNING purchase_id`,
         [
           intent.input.purchaseId,
@@ -602,3 +597,4 @@ export const createAgentPurchaseOrchestrator = (options: {
     submit,
   };
 };
+export type { AgentCommerceTables } from "./tables";
