@@ -2,6 +2,8 @@ import { createHash } from "node:crypto";
 import { a2aPostgresSchemaSql } from "@absolutejs/a2a";
 import { agencyPostgresMigrations } from "@absolutejs/agency";
 import { agentControlPostgresSchemaSql } from "@absolutejs/agent-control";
+import { agentInboxPostgresSchemaSql } from "@absolutejs/agent-inbox";
+import { agentMemoryPostgresSchemaSql } from "@absolutejs/agent-memory";
 import { agentRuntimePostgresSchemaSql } from "@absolutejs/agent-runtime";
 import { executionPostgresMigrations } from "@absolutejs/execution";
 import { mcpPostgresMigrations } from "@absolutejs/mcp";
@@ -162,6 +164,105 @@ CREATE INDEX IF NOT EXISTS a2a_tasks_labels_idx ON a2a.tasks USING gin (labels);
   },
 ] as const;
 
+/** Where each module's tables go for an app that may not create schemas: under
+ *  this prefix in the connection's own schema. Pass the same value to the
+ *  module's stores. */
+export const agentPostgresPrefixes = {
+  a2a: { prefix: "a2a" },
+  agency: { prefix: "agency" },
+  "agent-control": { prefix: "agent_control" },
+  "agent-inbox": { prefix: "agent_inbox" },
+  "agent-memory": { prefix: "agent_memory" },
+  "agent-runtime": { prefix: "agent_runtime" },
+  commerce: { prefix: "agent_commerce" },
+  execution: { prefix: "execution" },
+  mcp: { prefix: "mcp" },
+  wallet: { prefix: "wallet" },
+} as const satisfies Record<AgentPostgresModule, { prefix: string }>;
+
+/** Ids of their own, so an app can't mix the two forms in one journal entry. */
+const prefixedDefinitions = [
+  ...agencyPostgresMigrations(agentPostgresPrefixes.agency).map(
+    (migration) => ({
+      ...migration,
+      module: "agency" as const,
+      packageName: "@absolutejs/agency",
+      packageVersion: migration.id.split("@").at(-1) ?? "unknown",
+    }),
+  ),
+  {
+    id: "agent-runtime@0.1.0",
+    module: "agent-runtime",
+    packageName: "@absolutejs/agent-runtime",
+    packageVersion: "0.1.0",
+    sql: agentRuntimePostgresSchemaSql(agentPostgresPrefixes["agent-runtime"]),
+  },
+  {
+    id: "agent-memory@0.3.0",
+    module: "agent-memory",
+    packageName: "@absolutejs/agent-memory",
+    packageVersion: "0.3.0",
+    sql: agentMemoryPostgresSchemaSql(agentPostgresPrefixes["agent-memory"]),
+  },
+  {
+    id: "agent-inbox@0.5.0",
+    module: "agent-inbox",
+    packageName: "@absolutejs/agent-inbox",
+    packageVersion: "0.5.0",
+    sql: agentInboxPostgresSchemaSql(agentPostgresPrefixes["agent-inbox"]),
+  },
+  ...mcpPostgresMigrations(agentPostgresPrefixes.mcp).map((migration) => ({
+    ...migration,
+    module: "mcp" as const,
+    packageName: "@absolutejs/mcp",
+    packageVersion: migration.id.split("@").at(-1) ?? "unknown",
+  })),
+  {
+    id: "a2a@0.5.0",
+    module: "a2a",
+    packageName: "@absolutejs/a2a",
+    packageVersion: "0.5.0",
+    sql: a2aPostgresSchemaSql(agentPostgresPrefixes.a2a),
+  },
+  {
+    id: "wallet@0.3.0",
+    module: "wallet",
+    packageName: "@absolutejs/wallet",
+    packageVersion: "0.3.0",
+    sql: walletPostgresSchemaSql(agentPostgresPrefixes.wallet),
+  },
+  {
+    id: "wallet-agent-tenant-inventory@0.5.0",
+    module: "wallet",
+    packageName: "@absolutejs/wallet",
+    packageVersion: "0.5.0",
+    sql: walletAgentTenantInventoryPostgresSchemaSql(
+      agentPostgresPrefixes.wallet,
+    ),
+  },
+  {
+    id: "agent-control@0.4.0",
+    module: "agent-control",
+    packageName: "@absolutejs/agent-control",
+    packageVersion: "0.4.0",
+    sql: agentControlPostgresSchemaSql(agentPostgresPrefixes["agent-control"]),
+  },
+  ...executionPostgresMigrations(agentPostgresPrefixes.execution).map(
+    (migration) => ({ ...migration, module: "execution" as const }),
+  ),
+  {
+    id: "agent-commerce-purchase-intents@0.23.1",
+    module: "commerce",
+    packageName: "@absolutejs/agent",
+    packageVersion: "0.23.1",
+    sql: agentPurchaseIntentsPostgresSchemaSql(agentPostgresPrefixes.commerce),
+  },
+].map((migration) => ({
+  ...migration,
+  id: `${migration.id}-prefixed`,
+  module: migration.module as AgentPostgresModule,
+}));
+
 const digest = (value: string) =>
   createHash("sha256").update(value).digest("hex");
 
@@ -175,10 +276,14 @@ const digest = (value: string) =>
  */
 export const agentPostgresMigrations = (
   modules?: readonly AgentPostgresModule[],
+  options: { prefixed?: boolean } = {},
 ): AgentPostgresMigration[] => {
   const selected = modules === undefined ? null : new Set(modules);
 
-  return definitions
+  const chosen: readonly Omit<AgentPostgresMigration, "digest">[] =
+    options.prefixed ? prefixedDefinitions : definitions;
+
+  return chosen
     .filter((migration) => selected === null || selected.has(migration.module))
     .map((migration) => ({ ...migration, digest: digest(migration.sql) }));
 };
@@ -287,6 +392,9 @@ export type ApplyAgentPostgresMigrationsOptions = {
    *  host uses keeps unused schema — wallet's tables, function, and constraint
    *  trigger being the usual culprits — out of its database entirely. */
   modules?: readonly AgentPostgresModule[];
+  /** Put every table in the connection's own schema, under the names in
+   *  `agentPostgresPrefixes`, for an app that may not create schemas. */
+  prefixed?: boolean;
 };
 
 /** Apply the selected package-owned agent migrations once under a
@@ -301,7 +409,9 @@ export const applyAgentPostgresMigrations = async (
   ]);
   try {
     await client.query(JOURNAL_SQL);
-    for (const migration of agentPostgresMigrations(options.modules)) {
+    for (const migration of agentPostgresMigrations(options.modules, {
+      prefixed: options.prefixed,
+    })) {
       await migrateOne(client, migration, result);
     }
   } finally {

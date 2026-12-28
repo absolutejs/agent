@@ -16,24 +16,24 @@ describe("Agent dependency ownership", () => {
     expect(packageContract.dependencies["@absolutejs/agent-conformance"]).toBe(
       "^0.17.0",
     );
-    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.9.0");
-    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.6.0");
+    expect(packageContract.dependencies["@absolutejs/agency"]).toBe("^0.9.3");
+    expect(packageContract.dependencies["@absolutejs/a2a"]).toBe("^0.6.1");
     expect(packageContract.dependencies["@absolutejs/agent-control"]).toBe(
-      "^0.8.1",
+      "^0.8.2",
     );
     expect(packageContract.dependencies["@absolutejs/manifest"]).toBe(
       "^0.10.0",
     );
-    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.38.0");
-    expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.6.0");
-    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.14.0");
+    expect(packageContract.dependencies["@absolutejs/mcp"]).toBe("^0.38.1");
+    expect(packageContract.dependencies["@absolutejs/policy"]).toBe("^0.6.1");
+    expect(packageContract.dependencies["@absolutejs/wallet"]).toBe("^0.14.1");
 
     const versions = new Set(
       [...lock.matchAll(/@absolutejs\/agency@(\d+\.\d+\.\d+)/g)].map(
         (match) => match[1],
       ),
     );
-    expect([...versions]).toEqual(["0.9.0"]);
+    expect([...versions]).toEqual(["0.9.3"]);
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/agency":/);
   });
 
@@ -42,10 +42,10 @@ describe("Agent dependency ownership", () => {
       packageContract.dependencies["@absolutejs/execution"],
     ).toBeUndefined();
     expect(packageContract.devDependencies["@absolutejs/execution"]).toBe(
-      "0.18.2",
+      "0.18.3",
     );
     expect(packageContract.peerDependencies["@absolutejs/execution"]).toBe(
-      ">=0.18.0 <0.19.0",
+      ">=0.18.3 <0.19.0",
     );
     expect(lock).not.toMatch(/"[^"]+\/@absolutejs\/execution":/);
 
@@ -119,10 +119,10 @@ test("Agent exposes scoped recovery through the supported subpaths", async () =>
     packageContract.dependencies["@absolutejs/agent-runtime"],
   ).toBeUndefined();
   expect(packageContract.devDependencies["@absolutejs/agent-runtime"]).toBe(
-    "0.4.0",
+    "0.4.1",
   );
   expect(packageContract.peerDependencies["@absolutejs/agent-runtime"]).toBe(
-    ">=0.4.0 <0.5.0",
+    ">=0.4.1 <0.5.0",
   );
   expect(lock).not.toContain('/@absolutejs/agent-runtime"');
   const runtime = await import("../src/runtime");
@@ -141,7 +141,7 @@ test("Agent exposes scoped recovery through the supported subpaths", async () =>
 
 test("Sandbox facade requires scoped durable wiring and exposes Linux adapters", async () => {
   expect(packageContract.dependencies["@absolutejs/agent-sandbox"]).toBe(
-    "^0.4.0",
+    "^0.4.1",
   );
   const sandbox = await import("../src/sandbox");
   expect(sandbox.createManagedSandboxRuntime).toBeFunction();
@@ -158,7 +158,7 @@ test("Sandbox facade requires scoped durable wiring and exposes Linux adapters",
 
 test("Memory facade exposes reviewed cutover and versioned delivery", async () => {
   expect(packageContract.dependencies["@absolutejs/agent-memory"]).toBe(
-    "^0.3.0",
+    "^0.3.1",
   );
   const memory = await import("../src/memory");
   expect(memory.agentMemoryQuarantineSql()).toContain("quarantine");
@@ -177,7 +177,7 @@ test("Memory facade exposes reviewed cutover and versioned delivery", async () =
 
 test("Inbox uses durable scoped delivery", async () => {
   expect(packageContract.dependencies["@absolutejs/agent-inbox"]).toBe(
-    "^0.5.0",
+    "^0.5.1",
   );
   const inbox = await import("../src/inbox");
   expect(inbox.agentInboxQuarantineSql()).toContain("quarantine");
@@ -195,7 +195,7 @@ test("Inbox uses durable scoped delivery", async () => {
 
 test("Discovery and Trust expose live authorization and scoped evidence", async () => {
   expect(packageContract.dependencies["@absolutejs/agent-discovery"]).toBe(
-    "^0.3.0",
+    "^0.3.1",
   );
   expect(packageContract.dependencies["@absolutejs/agent-trust"]).toBe(
     "^0.3.0",
