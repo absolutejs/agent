@@ -1,6 +1,6 @@
 {
   "name": "@absolutejs/agent",
-  "version": "0.53.4",
+  "version": "0.53.5",
   "description": "The production-grade, provider-neutral agent stack for AbsoluteJS: auth, actions, runtime, sandboxing, trust, memory, inbox, discovery, MCP, A2A, policy, wallet limits, controls, and conformance.",
   "type": "module",
   "license": "BUSL-1.1",
@@ -137,14 +137,16 @@
       "types": "./dist/migrations.d.ts",
       "import": "./dist/migrations.js",
       "default": "./dist/migrations.js"
-    }
+    },
+    "./diagnostics": "./diagnostics.mjs"
   },
   "files": [
     "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "changelog.json",
-    "dist"
+    "dist",
+    "diagnostics.mjs"
   ],
   "publishConfig": {
     "access": "public"
@@ -205,7 +207,9 @@
     "doctorWiring": {
       "contract": 1,
       "evidence": "agent-readiness"
-    }
+    },
+    "doctorContract": 1,
+    "doctorHostChecks": true
   },
   "peerDependencies": {
     "@absolutejs/agent-runtime": ">=0.4.1 <0.5.0",
